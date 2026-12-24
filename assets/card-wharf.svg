@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="434" height="94" viewBox="0 0 434 94" fill="none">
+  <defs>
+    
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131923"/>
+      <stop offset="100%" stop-color="#0F141C"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6E9BC0"/>
+      <stop offset="100%" stop-color="#58A6FF"/>
+    </linearGradient>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="50%" stop-color="#58A6FF"/>
+      <stop offset="100%" stop-color="#6E9BC0"/>
+    </linearGradient>
+    
+  </defs>
+  <rect x="0.5" y="0.5" width="433" height="93" rx="12" fill="url(#cardBg)" stroke="#212B38" stroke-width="1"/>
+
+  <!-- Icon Tile -->
+  <g transform="translate(18, 25)">
+    <rect width="44" height="44" rx="10" fill="#161F2C" stroke="#263447" stroke-width="1"/>
+    
+          <rect x="11" y="22" width="22" height="8" rx="4" fill="#0B111A" stroke="#6E9BC0" stroke-width="1.6"/>
+          <circle cx="16.5" cy="18" r="2.1" fill="#6E9BC0"/>
+          <circle cx="22" cy="16.5" r="2.5" fill="#58A6FF"/>
+          <circle cx="27.5" cy="18" r="2.1" fill="#7DD3FC"/>
+        
+  </g>
+
+  <!-- Title -->
+  <text x="78" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F0F6FC">Wharf</text>
+
+  <!-- Language / Star Pill -->
+  <rect x="127" y="27" width="54" height="19" rx="9.5" fill="#161F2C" stroke="#263447" stroke-width="1"/>
+  <text x="154.0" y="40" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#9EC5E5">Rust</text>
+
+  <!-- Description -->
+  <text x="78" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8B949E">High-performance desktop dock &amp; companion in Rust.</text>
+
+  <!-- External arrow -->
+  <text x="412" y="34" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#6E9BC0">↗</text>
+</svg>
