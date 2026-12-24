@@ -23,6 +23,7 @@ import struct
 import subprocess
 import urllib.request
 import zlib
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -627,6 +628,8 @@ def render_footer_cadence(stats: dict, t: dict) -> str:
     polyline = " ".join(pts)
     polygon = f"0,{y_base:.1f} " + polyline + f" 880,{y_base:.1f}"
 
+    today_wib = datetime.now(timezone(timedelta(hours=7))).strftime("%Y-%m-%d")
+
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="198" viewBox="0 0 880 198" fill="none">
   <defs>
     <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
@@ -693,7 +696,7 @@ def render_footer_cadence(stats: dict, t: dict) -> str:
 
   <text x="0" y="156" font-family="{SERIF}" font-size="36" font-weight="400" fill="{t['text_primary']}" letter-spacing="-0.4">Krisna Santosa</text>
   <text x="880" y="144" text-anchor="end" font-family="{MONO}" font-size="11" fill="{t['accent']}">AI/ML &amp; Systems Engineer</text>
-  <text x="880" y="160" text-anchor="end" font-family="{MONO}" font-size="10.5" fill="{t['text_muted']}">Indonesia · {stats['total']:,} commits / yr</text>
+  <text x="880" y="160" text-anchor="end" font-family="{MONO}" font-size="10.5" fill="{t['text_muted']}">Indonesia · {stats['total']:,} commits / yr · {today_wib}</text>
 
   <text x="0" y="182" font-family="{SANS}" font-size="13.5" fill="{t['text_secondary']}">Exploring latent spaces, vector retrieval, and quiet software craft.</text>
 </svg>

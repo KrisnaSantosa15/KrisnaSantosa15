@@ -48,23 +48,23 @@
 
   <g transform="translate(0, 14)">
     <g clip-path="url(#sparkClip)">
-      <polygon points="0,74.0 0.0,73.9 16.9,73.3 33.8,73.9 50.8,74.0 67.7,74.0 84.6,73.6 101.5,72.1 118.5,68.3 135.4,72.0 152.3,69.8 169.2,67.9 186.2,64.4 203.1,72.7 220.0,73.2 236.9,74.0 253.8,73.0 270.8,74.0 287.7,69.7 304.6,69.8 321.5,74.0 338.5,73.1 355.4,72.6 372.3,72.2 389.2,73.5 406.2,52.9 423.1,66.7 440.0,72.2 456.9,68.1 473.8,68.1 490.8,71.5 507.7,67.0 524.6,69.2 541.5,67.4 558.5,66.5 575.4,70.8 592.3,67.6 609.2,70.1 626.2,71.0 643.1,67.6 660.0,67.8 676.9,67.6 693.8,57.9 710.8,22.0 727.7,65.5 744.6,60.6 761.5,57.2 778.5,68.2 795.4,68.1 812.3,62.1 829.2,64.2 846.2,65.0 863.1,64.1 880.0,68.3 880,74.0" fill="url(#sparkFill)"/>
+      <polygon points="0,74.0 0.0,73.9 16.9,73.3 33.8,73.9 50.8,74.0 67.7,74.0 84.6,73.6 101.5,72.1 118.5,68.3 135.4,72.0 152.3,69.8 169.2,67.9 186.2,64.4 203.1,72.7 220.0,73.2 236.9,74.0 253.8,73.0 270.8,74.0 287.7,69.7 304.6,69.8 321.5,74.0 338.5,73.1 355.4,72.6 372.3,72.2 389.2,73.5 406.2,52.9 423.1,66.7 440.0,72.2 456.9,68.1 473.8,68.1 490.8,71.5 507.7,67.0 524.6,69.2 541.5,67.4 558.5,66.5 575.4,70.8 592.3,67.6 609.2,70.1 626.2,71.0 643.1,67.6 660.0,67.8 676.9,67.6 693.8,57.9 710.8,22.0 727.7,65.5 744.6,60.6 761.5,57.2 778.5,68.2 795.4,68.1 812.3,62.1 829.2,64.2 846.2,65.0 863.1,64.1 880.0,67.9 880,74.0" fill="url(#sparkFill)"/>
       <rect class="scanner" x="0" y="0" width="28" height="74" fill="url(#scanBeam)"/>
     </g>
-    <polyline class="spark-line" points="0.0,73.9 16.9,73.3 33.8,73.9 50.8,74.0 67.7,74.0 84.6,73.6 101.5,72.1 118.5,68.3 135.4,72.0 152.3,69.8 169.2,67.9 186.2,64.4 203.1,72.7 220.0,73.2 236.9,74.0 253.8,73.0 270.8,74.0 287.7,69.7 304.6,69.8 321.5,74.0 338.5,73.1 355.4,72.6 372.3,72.2 389.2,73.5 406.2,52.9 423.1,66.7 440.0,72.2 456.9,68.1 473.8,68.1 490.8,71.5 507.7,67.0 524.6,69.2 541.5,67.4 558.5,66.5 575.4,70.8 592.3,67.6 609.2,70.1 626.2,71.0 643.1,67.6 660.0,67.8 676.9,67.6 693.8,57.9 710.8,22.0 727.7,65.5 744.6,60.6 761.5,57.2 778.5,68.2 795.4,68.1 812.3,62.1 829.2,64.2 846.2,65.0 863.1,64.1 880.0,68.3" stroke="#3B5B78" stroke-width="1.35" stroke-linejoin="round" fill="none"/>
+    <polyline class="spark-line" points="0.0,73.9 16.9,73.3 33.8,73.9 50.8,74.0 67.7,74.0 84.6,73.6 101.5,72.1 118.5,68.3 135.4,72.0 152.3,69.8 169.2,67.9 186.2,64.4 203.1,72.7 220.0,73.2 236.9,74.0 253.8,73.0 270.8,74.0 287.7,69.7 304.6,69.8 321.5,74.0 338.5,73.1 355.4,72.6 372.3,72.2 389.2,73.5 406.2,52.9 423.1,66.7 440.0,72.2 456.9,68.1 473.8,68.1 490.8,71.5 507.7,67.0 524.6,69.2 541.5,67.4 558.5,66.5 575.4,70.8 592.3,67.6 609.2,70.1 626.2,71.0 643.1,67.6 660.0,67.8 676.9,67.6 693.8,57.9 710.8,22.0 727.7,65.5 744.6,60.6 761.5,57.2 778.5,68.2 795.4,68.1 812.3,62.1 829.2,64.2 846.2,65.0 863.1,64.1 880.0,67.9" stroke="#3B5B78" stroke-width="1.35" stroke-linejoin="round" fill="none"/>
     <line x1="0" y1="74" x2="880" y2="74" stroke="#DFDDD5" stroke-width="1"/>
 
-    <circle class="ping" cx="876" cy="68.3" r="3.0" fill="none" stroke="#3B5B78" stroke-width="1.1"/>
-    <circle cx="876" cy="68.3" r="2.6" fill="#14161A"/>
+    <circle class="ping" cx="876" cy="67.9" r="3.0" fill="none" stroke="#3B5B78" stroke-width="1.1"/>
+    <circle cx="876" cy="67.9" r="2.6" fill="#14161A"/>
 
     <text x="0" y="92" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#7A7E87">52 weeks ago</text>
-    <text x="440" y="92" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#575A61">570 commits last 30d  ·  11-day streak  ·  121 public repos</text>
+    <text x="440" y="92" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#575A61">575 commits last 30d  ·  11-day streak  ·  121 public repos</text>
     <text x="880" y="92" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#3B5B78">Today</text>
   </g>
 
   <text x="0" y="156" font-family="Georgia, 'Times New Roman', Times, serif" font-size="36" font-weight="400" fill="#14161A" letter-spacing="-0.4">Krisna Santosa</text>
   <text x="880" y="144" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#3B5B78">AI/ML &amp; Systems Engineer</text>
-  <text x="880" y="160" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#7A7E87">Indonesia · 4,503 commits / yr</text>
+  <text x="880" y="160" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#7A7E87">Indonesia · 4,508 commits / yr · 2026-12-24</text>
 
   <text x="0" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#575A61">Exploring latent spaces, vector retrieval, and quiet software craft.</text>
 </svg>
