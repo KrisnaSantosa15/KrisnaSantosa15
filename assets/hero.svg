@@ -1,173 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="340" viewBox="0 0 880 340" fill="none">
   <defs>
-    
-    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#131923"/>
-      <stop offset="100%" stop-color="#0F141C"/>
-    </linearGradient>
-    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#6E9BC0"/>
-      <stop offset="100%" stop-color="#58A6FF"/>
-    </linearGradient>
-    <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#7DD3FC"/>
-      <stop offset="50%" stop-color="#58A6FF"/>
-      <stop offset="100%" stop-color="#6E9BC0"/>
-    </linearGradient>
-    
-    <radialGradient id="bannerGlow" cx="50%" cy="50%" r="52%">
-      <stop offset="0%" stop-color="#1E3A5F" stop-opacity="0.72"/>
-      <stop offset="45%" stop-color="#13233A" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#0B1018" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.95"/>
-      <stop offset="28%" stop-color="#58A6FF" stop-opacity="0.45"/>
-      <stop offset="68%" stop-color="#6E9BC0" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#6E9BC0" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="bannerBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#090E16"/>
-      <stop offset="50%" stop-color="#0D1624"/>
-      <stop offset="100%" stop-color="#090E16"/>
-    </linearGradient>
-    <clipPath id="bannerClip">
-      <rect x="18" y="42" width="844" height="146" rx="10"/>
+    <clipPath id="dioClip">
+      <rect x="18" y="40" width="844" height="152" rx="4"/>
     </clipPath>
-    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
   </defs>
-  <style>
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
-    }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    @keyframes ringPulse {
-      0%, 100% { opacity: 0.55; stroke-dashoffset: 0; }
-      50% { opacity: 0.95; stroke-dashoffset: -18; }
-    }
-    @keyframes nodeBlink {
-      0%, 100% { opacity: 0.42; }
-      50% { opacity: 1; }
-    }
-    .live-dot {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: pulseDot 2.2s ease-in-out infinite;
-    }
-    .probe {
-      animation: floatSlow 3.8s ease-in-out infinite;
-    }
-    .orbit-ring {
-      animation: ringPulse 7s linear infinite;
-    }
-    .node.d1 { animation: nodeBlink 3.1s ease-in-out infinite; }
-    .node.d2 { animation: nodeBlink 4.2s ease-in-out 0.8s infinite; }
-    .node.d3 { animation: nodeBlink 3.7s ease-in-out 1.6s infinite; }
-  </style>
 
-  <!-- Outer Bento Card -->
-  <rect x="0.5" y="0.5" width="879" height="339" rx="14" fill="url(#cardBg)" stroke="#212B38" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="879" height="339" rx="8" fill="#0A0A0C" stroke="#1E2025" stroke-width="1"/>
+  <text x="22" y="25" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#8FA7BC">KS</text>
+  <text x="44" y="25" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#5F5E5A">/ krisnasantosa15.github.io</text>
+  <text x="858" y="25" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8A8882">■ 108 commits this week</text>
 
-  <!-- Top Status Bar -->
-  <text x="26" y="27" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#6E9BC0" letter-spacing="0.5">&lt;KS/&gt;</text>
-  <text x="72" y="27" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#6E7681">krisnasantosa15.github.io</text>
-
-  <circle class="live-dot" cx="656" cy="23" r="3.5" fill="#58A6FF"/>
-  <text x="858" y="27" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#8B949E" letter-spacing="0.8">&gt;_ BUILDING · 11D STREAK</text>
-
-  <!-- Latent Space Constellation Banner -->
-  <g clip-path="url(#bannerClip)">
-    <rect x="18" y="42" width="844" height="146" rx="10" fill="url(#bannerBg)"/>
-    <rect x="18" y="42" width="844" height="146" rx="10" fill="url(#bannerGlow)"/>
-    <circle cx="36" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="66" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="96" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="126" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="156" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="186" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="216" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="246" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="276" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="306" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="336" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="366" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="396" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="426" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="456" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="486" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="516" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="546" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="576" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="606" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="636" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="666" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="696" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="726" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="756" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="786" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="816" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="846" cy="58" r="1.0" fill="#6E9BC0" opacity="0.08"/><circle cx="50" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="80" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="110" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="140" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="170" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="200" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="230" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="260" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="290" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="320" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="350" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="380" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="410" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="440" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="470" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="500" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="530" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="560" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="590" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="620" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="650" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="680" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="710" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="740" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="770" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="800" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="830" cy="82" r="1.0" fill="#6E9BC0" opacity="0.11"/><circle cx="36" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="66" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="96" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="126" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="156" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="186" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="216" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="246" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="276" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="306" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="336" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="366" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="396" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="426" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="456" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="486" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="516" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="546" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="576" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="606" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="636" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="666" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="696" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="726" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="756" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="786" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="816" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="846" cy="106" r="1.0" fill="#6E9BC0" opacity="0.13"/><circle cx="50" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="80" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="110" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="140" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="170" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="200" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="230" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="260" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="290" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="320" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="350" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="380" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="410" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="440" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="470" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="500" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="530" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="560" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="590" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="620" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="650" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="680" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="710" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="740" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="770" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="800" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="830" cy="130" r="1.25" fill="#6E9BC0" opacity="0.16"/><circle cx="36" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="66" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="96" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="126" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="156" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="186" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="216" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="246" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="276" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="306" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="336" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="366" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="396" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="426" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="456" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="486" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="516" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="546" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="576" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="606" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="636" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="666" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="696" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="726" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="756" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="786" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="816" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="846" cy="154" r="1.25" fill="#6E9BC0" opacity="0.18"/><circle cx="50" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="80" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="110" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="140" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="170" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="200" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="230" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="260" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="290" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="320" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="350" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="380" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="410" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="440" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="470" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="500" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="530" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="560" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="590" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="620" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="650" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="680" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="710" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="740" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="770" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="800" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/><circle cx="830" cy="178" r="1.25" fill="#6E9BC0" opacity="0.21"/>
-
-    <!-- Diagonal Latent Space Orbital Rings -->
-    <g transform="translate(440, 115) rotate(-13)">
-      <ellipse class="orbit-ring" cx="0" cy="0" rx="260" ry="26" stroke="#6E9BC0" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="10 8" fill="none"/>
-      <ellipse cx="0" cy="0" rx="195" ry="18" stroke="#58A6FF" stroke-opacity="0.45" stroke-width="1.3" fill="none"/>
-      <ellipse cx="0" cy="0" rx="125" ry="11" stroke="#7DD3FC" stroke-opacity="0.35" stroke-width="1.1" fill="none"/>
-    </g>
-    <g transform="translate(440, 115) rotate(7)">
-      <ellipse cx="0" cy="0" rx="165" ry="44" stroke="#6E9BC0" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 6" fill="none"/>
-    </g>
-
-    <!-- Edges & Constellation Nodes -->
-    <line x1="110" y1="88" x2="178" y2="128" stroke="#6E9BC0" stroke-opacity="0.28" stroke-width="1"/><line x1="110" y1="88" x2="146" y2="66" stroke="#6E9BC0" stroke-opacity="0.28" stroke-width="1"/><line x1="178" y1="128" x2="225" y2="152" stroke="#6E9BC0" stroke-opacity="0.28" stroke-width="1"/><line x1="178" y1="128" x2="246" y2="76" stroke="#6E9BC0" stroke-opacity="0.28" stroke-width="1"/><line x1="246" y1="76" x2="312" y2="118" stroke="#6E9BC0" stroke-opacity="0.28" stroke-width="1"/><line x1="312" y1="118" x2="382" y2="86" stroke="#6E9BC0" stroke-opacity="0.28" stroke-width="1"/><line x1="246" y1="76" x2="146" y2="66" stroke="#6E9BC0" stroke-opacity="0.28" stroke-width="1"/><line x1="110" y1="88" x2="74" y2="140" stroke="#6E9BC0" stroke-opacity="0.28" stroke-width="1"/><line x1="225" y1="152" x2="74" y2="140" stroke="#6E9BC0" stroke-opacity="0.28" stroke-width="1"/><line x1="498" y1="92" x2="556" y2="134" stroke="#6E9BC0" stroke-opacity="0.28" stroke-width="1"/><line x1="498" y1="92" x2="612" y2="78" stroke="#6E9BC0" stroke-opacity="0.28" stroke-width="1"/><line x1="556" y1="134" x2="670" y2="118" stroke="#6E9BC0" stroke-opacity="0.28" stroke-width="1"/><line x1="612" y1="78" x2="670" y2="118" stroke="#6E9BC0" stroke-opacity="0.28" stroke-width="1"/><line x1="312" y1="118" x2="440" y2="115" stroke="#58A6FF" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="3 4"/><line x1="382" y1="86" x2="440" y2="115" stroke="#58A6FF" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="3 4"/><line x1="498" y1="92" x2="440" y2="115" stroke="#58A6FF" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="3 4"/>
-    <circle class="node d1" cx="110" cy="88" r="3.0" fill="#7DD3FC" opacity="0.85"/><circle class="node d2" cx="178" cy="128" r="2.5" fill="#7DD3FC" opacity="0.85"/><circle class="node d3" cx="246" cy="76" r="3.2" fill="#7DD3FC" opacity="0.85"/><circle class="node d1" cx="312" cy="118" r="2.6" fill="#7DD3FC" opacity="0.85"/><circle class="node d2" cx="225" cy="152" r="2.2" fill="#7DD3FC" opacity="0.85"/><circle class="node d3" cx="382" cy="86" r="2.8" fill="#7DD3FC" opacity="0.85"/><circle class="node d2" cx="498" cy="92" r="2.6" fill="#7DD3FC" opacity="0.85"/><circle class="node d1" cx="556" cy="134" r="3.1" fill="#7DD3FC" opacity="0.85"/><circle class="node d3" cx="612" cy="78" r="2.4" fill="#7DD3FC" opacity="0.85"/><circle class="node d2" cx="670" cy="118" r="2.2" fill="#7DD3FC" opacity="0.85"/><circle class="node d3" cx="74" cy="140" r="2.0" fill="#7DD3FC" opacity="0.85"/><circle class="node d1" cx="146" cy="66" r="1.9" fill="#7DD3FC" opacity="0.85"/>
-
-    <!-- Singularity Core -->
-    <circle cx="440" cy="115" r="56" fill="url(#coreGlow)"/>
-    <circle cx="440" cy="115" r="24" fill="#0A111A" stroke="#58A6FF" stroke-opacity="0.9" stroke-width="2" filter="url(#softGlow)"/>
-    <circle cx="440" cy="115" r="19" fill="#070B12" stroke="#7DD3FC" stroke-opacity="0.4" stroke-width="1"/>
-    <circle cx="440" cy="115" r="7" fill="#7DD3FC" opacity="0.22"/>
-    <circle cx="440" cy="115" r="2.6" fill="#E0F2FE"/>
-
-    <!-- Minimal Label on Bottom-Left of Banner -->
-    <text x="34" y="172" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E9BC0" opacity="0.72" letter-spacing="1.4">LATENT SPACE // EMBEDDING FIELD</text>
-
-    <!-- Tiny Floating Probe Companion + Speech Bubble -->
-    <g class="probe">
-      <!-- Speech bubble -->
-      <rect x="594" y="106" width="246" height="24" rx="12" fill="#0D1420" fill-opacity="0.92" stroke="#263447" stroke-width="1"/>
-      <polygon points="802,130 810,130 808,137" fill="#0D1420" stroke="#263447" stroke-width="1"/>
-      <line x1="803" y1="130" x2="809" y2="130" stroke="#0D1420" stroke-width="1.5"/>
-      <text x="717" y="122" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" fill="#7DD3FC">latent space · 107 commits this week</text>
-
-      <!-- Tiny satellite/probe avatar -->
-      <g transform="translate(796, 142)">
-        <line x1="12" y1="0" x2="12" y2="5" stroke="#7DD3FC" stroke-width="1.4"/>
-        <circle cx="12" cy="0" r="1.8" fill="#58A6FF"/>
-        <rect x="3" y="5" width="18" height="14" rx="5" fill="#162232" stroke="#6E9BC0" stroke-width="1.4"/>
-        <rect x="6.5" y="9" width="11" height="5.5" rx="2.2" fill="#08101A"/>
-        <circle cx="9.6" cy="11.8" r="1.2" fill="#7DD3FC"/>
-        <circle cx="14.4" cy="11.8" r="1.2" fill="#7DD3FC"/>
-        <rect x="0" y="9" width="3" height="6" rx="1.2" fill="#6E9BC0"/>
-        <rect x="21" y="9" width="3" height="6" rx="1.2" fill="#6E9BC0"/>
-        <rect x="7" y="19" width="10" height="7" rx="2.5" fill="#1D2D42" stroke="#6E9BC0" stroke-width="1.2"/>
-        <circle cx="12" cy="22.5" r="1.4" fill="#58A6FF"/>
-      </g>
-    </g>
+  <!-- Pixel-Art Bayer-Dithered Horizon -->
+  <g clip-path="url(#dioClip)">
+    <image href="data:image/png;base64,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" x="18" y="40" width="844" height="152" preserveAspectRatio="xMidYMid slice" style="image-rendering:pixelated"/>
+    <rect x="668" y="60" width="174" height="24" rx="2" fill="#090A0D" fill-opacity="0.88" stroke="#2D333E" stroke-width="1"/>
+    <text x="755" y="75.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#ECEAE4">11d streak · locked in</text>
   </g>
-  <rect x="18" y="42" width="844" height="146" rx="10" fill="none" stroke="#263447" stroke-width="1"/>
+  <rect x="18" y="40" width="844" height="152" rx="4" fill="none" stroke="#1E2025" stroke-width="1"/>
 
-  <!-- Bottom Hero Content: Left Identity -->
-  <text x="28" y="242" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="#F0F6FC" letter-spacing="-0.6">Krisna <tspan fill="url(#accentGrad)">Santosa</tspan></text>
+  <!-- Bottom Split -->
+  <text x="26" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="36" font-weight="800" fill="#ECEAE4" letter-spacing="-0.8">Krisna <tspan fill="#8FA7BC">Santosa</tspan></text>
+  <text x="26" y="276" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#8A8882">I build AI/ML systems for vision &amp; speech,</text>
+  <text x="26" y="296" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#8A8882">and fast native Rust desktop tools.</text>
+  <text x="26" y="321" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#5F5E5A">latent space enjoyer · indonesia</text>
 
-  <text x="28" y="272" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#A5B4C4">I build AI/ML systems, native Rust desktop tools,</text>
-  <text x="28" y="292" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#A5B4C4">and full-stack web products.</text>
+  <line x1="548" y1="210" x2="548" y2="322" stroke="#1A1C21" stroke-width="1"/>
 
-  <text x="28" y="319" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#6E7681">ai/ml engineer · systems &amp; full-stack builder · latent space enjoyer</text>
+  <text x="572" y="232" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#5F5E5A" letter-spacing="1.0">CONTRIBUTIONS</text>
+  <text x="572" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#8A8882">last 12 months</text>
+  <text x="854" y="242" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" font-weight="800" fill="#B4C6D6">4,498</text>
+  <line x1="572" y1="256" x2="854" y2="256" stroke="#1A1C21" stroke-width="1"/>
 
-  <!-- Vertical Separator -->
-  <line x1="544" y1="208" x2="544" y2="320" stroke="#1E2733" stroke-width="1"/>
+  <text x="572" y="274" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#5F5E5A" letter-spacing="1.0">STREAK</text>
+  <text x="572" y="288" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#8A8882">565 this month</text>
+  <text x="854" y="284" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#ECEAE4">11 days</text>
+  <line x1="572" y1="298" x2="854" y2="298" stroke="#1A1C21" stroke-width="1"/>
 
-  <!-- Right Live Stats -->
-  <!-- Row 1: Contributions -->
-  <text x="568" y="227" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#8B949E" letter-spacing="1.0">CONTRIBUTIONS</text>
-  <text x="568" y="242" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#6E7681">last 12 months</text>
-  <text x="852" y="238" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="800" fill="#58A6FF">4,497</text>
-
-  <line x1="568" y1="252" x2="852" y2="252" stroke="#1E2733" stroke-width="1"/>
-
-  <!-- Row 2: Streak -->
-  <text x="568" y="270" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#8B949E" letter-spacing="1.0">CURRENT STREAK</text>
-  <text x="568" y="285" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#6E7681">107 commits this week</text>
-  <text x="852" y="281" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#F0F6FC">11 days</text>
-
-  <line x1="568" y1="295" x2="852" y2="295" stroke="#1E2733" stroke-width="1"/>
-
-  <!-- Row 3: Open Source -->
-  <text x="568" y="312" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#8B949E" letter-spacing="1.0">OPEN SOURCE</text>
-  <text x="568" y="326" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#6E7681">67 stars · 69 followers</text>
-  <text x="852" y="322" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#F0F6FC">121 repos</text>
+  <text x="572" y="314" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#5F5E5A" letter-spacing="1.0">REPOSITORIES</text>
+  <text x="572" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#8A8882">67 stars · 69 followers</text>
+  <text x="854" y="324" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#ECEAE4">121</text>
 </svg>
