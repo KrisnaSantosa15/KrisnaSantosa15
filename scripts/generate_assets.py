@@ -439,6 +439,16 @@ def render_hero(stats: dict) -> str:
       0%, 49% {{ opacity: 1; }}
       50%, 100% {{ opacity: 0.2; }}
     }}
+    @keyframes shootingStar {{
+      0%, 10% {{ transform: translate(-40px, -22px); opacity: 0; }}
+      14% {{ opacity: 0.95; }}
+      24% {{ transform: translate(230px, 56px); opacity: 0; }}
+      100% {{ transform: translate(230px, 56px); opacity: 0; }}
+    }}
+    @keyframes spinRing {{
+      0% {{ transform: rotate(0deg); }}
+      100% {{ transform: rotate(360deg); }}
+    }}
     .tw-a {{ animation: twinkle 3.1s ease-in-out infinite; }}
     .tw-b {{ animation: twinkle 4.3s ease-in-out infinite; }}
     .tw-c {{ animation: twinkle 5.4s ease-in-out infinite; }}
@@ -449,8 +459,14 @@ def render_hero(stats: dict) -> str:
     .orb-b2 {{ animation: orbitBack 5.6s linear infinite; }}
     .orb-b3 {{ animation: orbitBack 7.4s linear infinite; }}
     .photon {{ animation: photonPulse 3.6s ease-in-out infinite; }}
+    .ring-spin {{
+      transform-origin: {bh_cx}px {bh_cy}px;
+      animation: spinRing 9s linear infinite;
+    }}
+    .meteor {{ animation: shootingStar 9.5s linear infinite; }}
     .beacon {{ animation: beaconBlink 2.2s steps(1, end) infinite; }}
     .status-sq {{ animation: beaconBlink 2.0s steps(1, end) infinite; }}
+    .cursor {{ animation: beaconBlink 1.6s steps(1, end) infinite; }}
   </style>
 
   <rect x="0.5" y="0.5" width="879" height="339" rx="8" fill="{SURFACE}" stroke="{BORDER}" stroke-width="1"/>
@@ -467,6 +483,13 @@ def render_hero(stats: dict) -> str:
       {''.join(star_rects)}
     </g>
 
+    <!-- Rare Pixel Shooting Star -->
+    <g class="meteor" transform="translate(80, 56)" shape-rendering="crispEdges">
+      <rect x="0" y="0" width="8" height="4" fill="{STEEL}" opacity="0.45"/>
+      <rect x="8" y="4" width="8" height="4" fill="{STEEL_HI}" opacity="0.78"/>
+      <rect x="16" y="8" width="4" height="4" fill="{OFF_WHITE}"/>
+    </g>
+
     <!-- Back Accretion Stream (orbits right-to-left behind the black hole) -->
     <g transform="translate({bh_cx}, {bh_cy}) rotate(8)" shape-rendering="crispEdges">
       {back_svg}
@@ -477,6 +500,10 @@ def render_hero(stats: dict) -> str:
       {''.join(core_pixels)}
       <g class="photon">
         {''.join(ring_pixels)}
+      </g>
+      <g class="ring-spin">
+        <rect x="{bh_cx - 2}" y="{bh_cy - 32}" width="4" height="4" fill="{OFF_WHITE}"/>
+        <rect x="{bh_cx - 2}" y="{bh_cy + 28}" width="4" height="4" fill="{OFF_WHITE}"/>
       </g>
     </g>
 
@@ -498,7 +525,7 @@ def render_hero(stats: dict) -> str:
   <text x="26" y="246" font-family="{SANS}" font-size="36" font-weight="800" fill="{OFF_WHITE}" letter-spacing="-0.8">Krisna <tspan fill="{STEEL}">Santosa</tspan></text>
   <text x="26" y="276" font-family="{SANS}" font-size="14" fill="{STONE}">I build AI/ML systems for vision &amp; speech,</text>
   <text x="26" y="296" font-family="{SANS}" font-size="14" fill="{STONE}">and fast native Rust desktop tools.</text>
-  <text x="26" y="321" font-family="{MONO}" font-size="10.8" fill="{MUTED}">latent space enjoyer · indonesia</text>
+  <text x="26" y="321" font-family="{MONO}" font-size="10.8" fill="{MUTED}">latent space enjoyer · indonesia <tspan class="cursor" fill="{STEEL}">_</tspan></text>
 
   <line x1="548" y1="210" x2="548" y2="322" stroke="{HAIRLINE}" stroke-width="1"/>
 
@@ -519,15 +546,37 @@ def render_hero(stats: dict) -> str:
 """
 
 
-def render_col_header(title: str) -> str:
+def render_col_header(title: str, delay: float = 0.0) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="424" height="32" viewBox="0 0 424 32" fill="none">
+  <defs>
+    <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{STEEL}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{STEEL_HI}" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="{STEEL}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="lineClip">
+      <rect x="0" y="26" width="424" height="4"/>
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes lineSweep {{
+      0%   {{ transform: translateX(-80px); opacity: 0; }}
+      12%  {{ opacity: 1; }}
+      88%  {{ opacity: 1; }}
+      100% {{ transform: translateX(460px); opacity: 0; }}
+    }}
+    .sweep {{ animation: lineSweep 7.5s ease-in-out {delay:.2f}s infinite; }}
+  </style>
   <text x="0" y="18" font-family="{MONO}" font-size="10.5" font-weight="600" fill="{STEEL}" letter-spacing="1.5">{x(title)}</text>
   <line x1="0" y1="28" x2="424" y2="28" stroke="{BORDER}" stroke-width="1"/>
+  <g clip-path="url(#lineClip)">
+    <rect class="sweep" x="0" y="27.5" width="68" height="1.2" fill="url(#sweepGrad)"/>
+  </g>
 </svg>
 """
 
 
-def render_project_row(name: str, desc: str, lang: str, stars: int, show_divider: bool) -> str:
+def render_project_row(name: str, desc: str, lang: str, stars: int, show_divider: bool, row_idx: int = 0) -> str:
     meta = f"{lang} · ★ {stars}" if stars > 0 else lang
     if len(desc) > 52:
         cut = desc.rfind(" ", 0, 52)
@@ -535,12 +584,25 @@ def render_project_row(name: str, desc: str, lang: str, stars: int, show_divider
     else:
         l1, l2 = desc, ""
 
+    delay = row_idx * 0.7
     divider = f'<line x1="0" y1="76" x2="424" y2="76" stroke="{HAIRLINE}" stroke-width="1"/>' if show_divider else ""
     line2 = f'<text x="0" y="61" font-family="{SANS}" font-size="12.2" fill="{STONE}">{x(l2)}</text>' if l2 else ""
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="424" height="80" viewBox="0 0 424 80" fill="none">
+  <style>
+    @keyframes arrowBreath {{
+      0%, 76%, 100% {{ transform: translate(0px, 0px); opacity: 0.65; }}
+      88% {{ transform: translate(1.5px, -1.5px); opacity: 1; }}
+    }}
+    .arr {{
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: arrowBreath 6.5s ease-in-out {delay:.2f}s infinite;
+    }}
+  </style>
   <text x="0" y="24" font-family="{SANS}" font-size="14" font-weight="600" fill="{OFF_WHITE}">{x(name)}</text>
-  <text x="424" y="24" text-anchor="end" font-family="{MONO}" font-size="10.2" fill="{MUTED}">{x(meta)}  <tspan fill="{STEEL}">↗</tspan></text>
+  <text x="411" y="24" text-anchor="end" font-family="{MONO}" font-size="10.2" fill="{MUTED}">{x(meta)}</text>
+  <text class="arr" x="424" y="24" text-anchor="end" font-family="{MONO}" font-size="10.5" fill="{STEEL}">↗</text>
   <text x="0" y="45" font-family="{SANS}" font-size="12.2" fill="{STONE}">{x(l1)}</text>
   {line2}
   {divider}
@@ -553,10 +615,12 @@ def render_footer_cadence(stats: dict) -> str:
     w_max = max(weekly) if weekly else 1
     y_base, y_amp = 74.0, 52.0
     pts = []
+    last_y = y_base
     for i, val in enumerate(weekly):
         px = (i / max(len(weekly) - 1, 1)) * 880.0
         py = y_base - (val / w_max) * y_amp
         pts.append(f"{px:.1f},{py:.1f}")
+        last_y = py
     polyline = " ".join(pts)
     polygon = f"0,{y_base:.1f} " + polyline + f" 880,{y_base:.1f}"
 
@@ -566,16 +630,58 @@ def render_footer_cadence(stats: dict) -> str:
       <stop offset="0%" stop-color="{STEEL}" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="{STEEL}" stop-opacity="0.0"/>
     </linearGradient>
+    <linearGradient id="scanBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{STEEL}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{STEEL_HI}" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="{STEEL}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="sparkClip">
+      <rect x="0" y="0" width="880" height="75"/>
+    </clipPath>
   </defs>
+  <style>
+    @keyframes drawLine {{
+      from {{ stroke-dashoffset: 1300; }}
+      to   {{ stroke-dashoffset: 0; }}
+    }}
+    @keyframes scanMove {{
+      0%   {{ transform: translateX(-30px); opacity: 0; }}
+      10%  {{ opacity: 1; }}
+      90%  {{ opacity: 1; }}
+      100% {{ transform: translateX(890px); opacity: 0; }}
+    }}
+    @keyframes radarPing {{
+      0%   {{ transform: scale(1); opacity: 0.78; }}
+      75%, 100% {{ transform: scale(3.6); opacity: 0; }}
+    }}
+    .spark-line {{
+      stroke-dasharray: 1300;
+      animation: drawLine 1.8s ease-out forwards;
+    }}
+    .scanner {{ animation: scanMove 8.5s linear infinite; }}
+    .ping {{
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: radarPing 3.2s ease-out infinite;
+    }}
+  </style>
 
   <!-- Top Hairline Separator -->
   <line x1="0" y1="1" x2="880" y2="1" stroke="{BORDER}" stroke-width="1"/>
 
   <!-- 52-Week Contribution Cadence Sparkline -->
   <g transform="translate(0, 14)">
-    <polygon points="{polygon}" fill="url(#sparkFill)"/>
-    <polyline points="{polyline}" stroke="{STEEL}" stroke-width="1.35" stroke-linejoin="round" fill="none"/>
+    <g clip-path="url(#sparkClip)">
+      <polygon points="{polygon}" fill="url(#sparkFill)"/>
+      <rect class="scanner" x="0" y="0" width="28" height="74" fill="url(#scanBeam)"/>
+    </g>
+    <polyline class="spark-line" points="{polyline}" stroke="{STEEL}" stroke-width="1.35" stroke-linejoin="round" fill="none"/>
     <line x1="0" y1="74" x2="880" y2="74" stroke="{BORDER}" stroke-width="1"/>
+
+    <!-- Live Today Radar Ping -->
+    <circle class="ping" cx="876" cy="{last_y:.1f}" r="3.0" fill="none" stroke="{STEEL_HI}" stroke-width="1.1"/>
+    <circle cx="876" cy="{last_y:.1f}" r="2.6" fill="{OFF_WHITE}"/>
+
     <text x="0" y="92" font-family="{MONO}" font-size="9.5" fill="{MUTED}">52 weeks ago</text>
     <text x="440" y="92" text-anchor="middle" font-family="{MONO}" font-size="9.5" fill="{STONE}">{stats['sum30']} commits last 30d  ·  {stats['streak']}-day streak  ·  {stats['repos']} public repos</text>
     <text x="880" y="92" text-anchor="end" font-family="{MONO}" font-size="9.5" fill="{STEEL}">Today</text>
@@ -591,9 +697,31 @@ def render_footer_cadence(stats: dict) -> str:
 """
 
 
-def render_link_pill(label: str) -> str:
+def render_link_pill(label: str, delay: float = 0.0) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="168" height="34" viewBox="0 0 168 34" fill="none">
+  <defs>
+    <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{STEEL}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{STEEL_HI}" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="{STEEL}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="pillClip">
+      <rect x="6" y="0" width="156" height="3"/>
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes pillSheen {{
+      0%, 62% {{ transform: translateX(-60px); opacity: 0; }}
+      72%     {{ opacity: 0.9; }}
+      92%     {{ transform: translateX(180px); opacity: 0; }}
+      100%    {{ transform: translateX(180px); opacity: 0; }}
+    }}
+    .sheen {{ animation: pillSheen 9.0s ease-in-out {delay:.2f}s infinite; }}
+  </style>
   <rect x="0.5" y="0.5" width="167" height="33" rx="6" fill="{SURFACE_ALT}" stroke="{BORDER}" stroke-width="1"/>
+  <g clip-path="url(#pillClip)">
+    <rect class="sheen" x="0" y="0.2" width="46" height="1.1" fill="url(#sheenGrad)"/>
+  </g>
   <text x="84" y="21" text-anchor="middle" font-family="{MONO}" font-size="10.2" font-weight="600" fill="{OFF_WHITE}" letter-spacing="0.9">{x(label)} <tspan fill="{STEEL}">↗</tspan></text>
 </svg>
 """
@@ -609,27 +737,27 @@ def main() -> None:
     stats = fetch_profile_data(token)
 
     write_svg("hero.svg", render_hero(stats))
-    write_svg("col-systems.svg", render_col_header("SYSTEMS & TOOLING"))
-    write_svg("col-ai.svg", render_col_header("AI & MACHINE LEARNING"))
+    write_svg("col-systems.svg", render_col_header("SYSTEMS & TOOLING", delay=0.0))
+    write_svg("col-ai.svg", render_col_header("AI & MACHINE LEARNING", delay=1.2))
 
     for idx, p in enumerate(SYSTEMS_PROJECTS):
         meta = stats["repo_meta"][p["repo"]]
-        write_svg(f"{p['slug']}.svg", render_project_row(p["repo"], p["desc"], meta["lang"], meta["stars"], idx < len(SYSTEMS_PROJECTS) - 1))
+        write_svg(f"{p['slug']}.svg", render_project_row(p["repo"], p["desc"], meta["lang"], meta["stars"], idx < len(SYSTEMS_PROJECTS) - 1, row_idx=idx))
 
     for idx, p in enumerate(AI_PROJECTS):
         meta = stats["repo_meta"][p["repo"]]
-        write_svg(f"{p['slug']}.svg", render_project_row(p["repo"], p["desc"], meta["lang"], meta["stars"], idx < len(AI_PROJECTS) - 1))
+        write_svg(f"{p['slug']}.svg", render_project_row(p["repo"], p["desc"], meta["lang"], meta["stars"], idx < len(AI_PROJECTS) - 1, row_idx=idx))
 
     write_svg("footer-cadence.svg", render_footer_cadence(stats))
 
-    for fname, label in [
+    for idx, (fname, label) in enumerate([
         ("link-web.svg", "WEBSITE"),
         ("link-linkedin.svg", "LINKEDIN"),
         ("link-instagram.svg", "INSTAGRAM"),
         ("link-email.svg", "EMAIL"),
         ("link-repos.svg", "REPOSITORIES"),
-    ]:
-        write_svg(fname, render_link_pill(label))
+    ]):
+        write_svg(fname, render_link_pill(label, delay=idx * 0.35))
 
     print(
         f"Generated {len(list(ASSETS.glob('*.svg')))} SVGs | "
