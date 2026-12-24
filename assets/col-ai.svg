@@ -17,6 +17,7 @@
       100% { transform: translateX(460px); opacity: 0; }
     }
     .sweep { animation: lineSweep 7.5s ease-in-out 1.20s infinite; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   </style>
   <text x="0" y="18" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#8FA7BC" letter-spacing="1.5">AI &amp; MACHINE LEARNING</text>
   <line x1="0" y1="28" x2="424" y2="28" stroke="#1E2025" stroke-width="1"/>

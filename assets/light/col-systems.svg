@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="32" viewBox="0 0 424 32" fill="none">
+  <defs>
+    <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3B5B78" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#2B465F" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#3B5B78" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="lineClip">
+      <rect x="0" y="26" width="424" height="4"/>
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes lineSweep {
+      0%   { transform: translateX(-80px); opacity: 0; }
+      12%  { opacity: 1; }
+      88%  { opacity: 1; }
+      100% { transform: translateX(460px); opacity: 0; }
+    }
+    .sweep { animation: lineSweep 7.5s ease-in-out 0.00s infinite; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <text x="0" y="18" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#3B5B78" letter-spacing="1.5">SYSTEMS &amp; TOOLING</text>
+  <line x1="0" y1="28" x2="424" y2="28" stroke="#DFDDD5" stroke-width="1"/>
+  <g clip-path="url(#lineClip)">
+    <rect class="sweep" x="0" y="27.5" width="68" height="1.2" fill="url(#sweepGrad)"/>
+  </g>
+</svg>
