@@ -256,11 +256,11 @@ def make_pixel_diorama_data_uri() -> str:
     grid = [[(9, 10, 13) for _ in range(w)] for _ in range(h)]
     rng = random.Random(15)
 
-    # Sparse crisp background stars
-    for _ in range(95):
+    # Sparse dim background pixel dust (bright twinkling stars are animated SVG pixel rects)
+    for _ in range(42):
         sx = rng.randint(1, w - 2)
         sy = rng.randint(1, h - 2)
-        grid[sy][sx] = rng.choice([(46, 52, 62), (76, 88, 102), (143, 167, 188), (226, 224, 218)])
+        grid[sy][sx] = rng.choice([(36, 40, 48), (52, 60, 72)])
 
     cx, cy = 84.0, 19.0
     angle = -0.14
@@ -317,7 +317,8 @@ def make_pixel_diorama_data_uri() -> str:
                 if ch == "#":
                     grid[ty][tx] = (18, 20, 25)
                 elif ch == "+":
-                    grid[ty][tx] = (236, 234, 228)
+                    # Keep top beacon dark in base raster; animated SVG pixel beacon sits cleanly on top
+                    grid[ty][tx] = (32, 36, 44)
                 elif ch == "o":
                     grid[ty][tx] = (143, 167, 188)
 
@@ -335,21 +336,159 @@ def make_pixel_diorama_data_uri() -> str:
 
 def render_hero(stats: dict) -> str:
     diorama_uri = make_pixel_diorama_data_uri()
+
+    # Exact pixel-grid coordinates aligned to 211x38 raster scaled 4x inside clip (x=18, y=40)
+    # Black hole center: (84, 19) -> SVG (18 + 84*4, 40 + 19*4) = (354, 116)
+    bh_cx, bh_cy = 18 + 84 * 4, 40 + 19 * 4  # (354, 116)
+    # Observatory beacon pixel '+': (186+3, 28+1) -> SVG (774, 156)
+    beacon_x, beacon_y = 18 + (186 + 3) * 4, 40 + (28 + 1) * 4
+
+    # Deterministic twinkling 4x4 pixel stars (avoiding core void and streak badge area)
+    rng = random.Random(108)
+    star_rects = []
+    for i in range(28):
+        px = rng.randint(3, 207)
+        py = rng.randint(2, 35)
+        # Skip badge area (top-right) and black hole core
+        if (px > 158 and py < 14) or (abs(px - 84) < 12 and abs(py - 19) < 10):
+            continue
+        sx, sy = 18 + px * 4, 40 + py * 4
+        col = rng.choice((OFF_WHITE, STEEL_HI, STEEL))
+        cls = ("tw-a", "tw-b", "tw-c")[i % 3]
+        delay = (i * 0.37) % 4.2
+        star_rects.append(
+            f'<rect class="{cls}" x="{sx}" y="{sy}" width="4" height="4" fill="{col}" style="animation-delay:{delay:.2f}s"/>'
+        )
+
+    # Pixel-stepped photon ring hugging the event horizon (r_circ ≈ 7.2..8.2 px * 4)
+    ring_pixels = []
+    for dy in range(-9, 10):
+        for dx in range(-9, 10):
+            d = math.sqrt(dx * dx + dy * dy)
+            if 7.3 <= d <= 8.5:
+                rx = bh_cx + dx * 4
+                ry = bh_cy + dy * 4
+                col = OFF_WHITE if (dx - dy) < 2 else STEEL_HI
+                ring_pixels.append(f'<rect x="{rx}" y="{ry}" width="4" height="4" fill="{col}"/>')
+
+    # Dark event horizon core disc (layered between back-stream and front-stream)
+    core_pixels = []
+    for dy in range(-7, 8):
+        for dx in range(-7, 8):
+            if math.sqrt(dx * dx + dy * dy) < 6.7:
+                core_pixels.append(f'<rect x="{bh_cx + dx * 4}" y="{bh_cy + dy * 4}" width="4" height="4" fill="#07080A"/>')
+
+    # Animated accretion disk pixel streaks orbiting behind & in front of the black hole
+    # Note: raster disk tilts with angle = -0.14 rad (~ -8.0 deg) -> +8 deg in SVG rotate()
+    back_streaks = [
+        (-8, 8, 4, STEEL, "orb-b1", 0.0),
+        (4, 12, 4, STEEL_HI, "orb-b2", -1.8),
+        (-12, 8, 4, STEEL_HI, "orb-b3", -3.4),
+        (8, 8, 4, STEEL, "orb-b1", -2.9),
+        (0, 12, 4, OFF_WHITE, "orb-b2", -4.6),
+        (-4, 8, 4, STEEL, "orb-b3", -1.1),
+    ]
+    front_streaks = [
+        (0, 12, 4, OFF_WHITE, "orb-f1", -0.4),
+        (4, 8, 4, STEEL_HI, "orb-f2", -2.1),
+        (-4, 8, 4, OFF_WHITE, "orb-f3", -3.8),
+        (8, 12, 4, STEEL_HI, "orb-f1", -3.2),
+        (-8, 8, 4, STEEL, "orb-f2", -4.9),
+        (0, 8, 4, STEEL_HI, "orb-f3", -1.4),
+        (4, 12, 4, OFF_WHITE, "orb-f1", -1.9),
+    ]
+    back_svg = "".join(
+        f'<rect class="{cls}" x="0" y="{y}" width="{w}" height="{h}" fill="{col}" style="animation-delay:{d:.1f}s"/>'
+        for y, w, h, col, cls, d in back_streaks
+    )
+    front_svg = "".join(
+        f'<rect class="{cls}" x="0" y="{y}" width="{w}" height="{h}" fill="{col}" style="animation-delay:{d:.1f}s"/>'
+        for y, w, h, col, cls, d in front_streaks
+    )
+
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="340" viewBox="0 0 880 340" fill="none">
   <defs>
     <clipPath id="dioClip">
       <rect x="18" y="40" width="844" height="152" rx="4"/>
     </clipPath>
   </defs>
+  <style>
+    @keyframes twinkle {{
+      0%, 100% {{ opacity: 0.16; }}
+      50% {{ opacity: 0.95; }}
+    }}
+    @keyframes orbitFront {{
+      0%   {{ transform: translateX(-230px); opacity: 0; }}
+      14%  {{ opacity: 0.92; }}
+      50%  {{ opacity: 1; }}
+      86%  {{ opacity: 0.92; }}
+      100% {{ transform: translateX(220px); opacity: 0; }}
+    }}
+    @keyframes orbitBack {{
+      0%   {{ transform: translateX(210px); opacity: 0; }}
+      18%  {{ opacity: 0.62; }}
+      50%  {{ opacity: 0.72; }}
+      82%  {{ opacity: 0.62; }}
+      100% {{ transform: translateX(-220px); opacity: 0; }}
+    }}
+    @keyframes photonPulse {{
+      0%, 100% {{ opacity: 0.42; }}
+      50% {{ opacity: 0.95; }}
+    }}
+    @keyframes beaconBlink {{
+      0%, 49% {{ opacity: 1; }}
+      50%, 100% {{ opacity: 0.2; }}
+    }}
+    .tw-a {{ animation: twinkle 3.1s ease-in-out infinite; }}
+    .tw-b {{ animation: twinkle 4.3s ease-in-out infinite; }}
+    .tw-c {{ animation: twinkle 5.4s ease-in-out infinite; }}
+    .orb-f1 {{ animation: orbitFront 5.4s linear infinite; }}
+    .orb-f2 {{ animation: orbitFront 6.6s linear infinite; }}
+    .orb-f3 {{ animation: orbitFront 4.7s linear infinite; }}
+    .orb-b1 {{ animation: orbitBack 6.8s linear infinite; }}
+    .orb-b2 {{ animation: orbitBack 5.6s linear infinite; }}
+    .orb-b3 {{ animation: orbitBack 7.4s linear infinite; }}
+    .photon {{ animation: photonPulse 3.6s ease-in-out infinite; }}
+    .beacon {{ animation: beaconBlink 2.2s steps(1, end) infinite; }}
+    .status-sq {{ animation: beaconBlink 2.0s steps(1, end) infinite; }}
+  </style>
 
   <rect x="0.5" y="0.5" width="879" height="339" rx="8" fill="{SURFACE}" stroke="{BORDER}" stroke-width="1"/>
   <text x="22" y="25" font-family="{MONO}" font-size="11" font-weight="700" fill="{STEEL}">KS</text>
   <text x="44" y="25" font-family="{MONO}" font-size="10.5" fill="{MUTED}">/ krisnasantosa15.github.io</text>
-  <text x="858" y="25" text-anchor="end" font-family="{MONO}" font-size="10.5" fill="{STONE}">■ {stats['last7']} commits this week</text>
+  <text x="858" y="25" text-anchor="end" font-family="{MONO}" font-size="10.5" fill="{STONE}"><tspan class="status-sq" fill="{STEEL_HI}">■</tspan> {stats['last7']} commits this week</text>
 
-  <!-- Pixel-Art Bayer-Dithered Horizon -->
+  <!-- Animated Pixel-Art Bayer-Dithered Horizon -->
   <g clip-path="url(#dioClip)">
     <image href="{diorama_uri}" x="18" y="40" width="844" height="152" preserveAspectRatio="xMidYMid slice" style="image-rendering:pixelated"/>
+
+    <!-- Twinkling Pixel Stars -->
+    <g shape-rendering="crispEdges">
+      {''.join(star_rects)}
+    </g>
+
+    <!-- Back Accretion Stream (orbits right-to-left behind the black hole) -->
+    <g transform="translate({bh_cx}, {bh_cy}) rotate(8)" shape-rendering="crispEdges">
+      {back_svg}
+    </g>
+
+    <!-- Crisp Event Horizon Core + Pulsing Pixel Photon Ring -->
+    <g shape-rendering="crispEdges">
+      {''.join(core_pixels)}
+      <g class="photon">
+        {''.join(ring_pixels)}
+      </g>
+    </g>
+
+    <!-- Front Accretion Stream (orbits left-to-right across the black hole) -->
+    <g transform="translate({bh_cx}, {bh_cy}) rotate(8)" shape-rendering="crispEdges">
+      {front_svg}
+    </g>
+
+    <!-- Blinking Observatory Beacon Pixel -->
+    <rect class="beacon" x="{beacon_x}" y="{beacon_y}" width="4" height="4" fill="{OFF_WHITE}" shape-rendering="crispEdges"/>
+
+    <!-- Status Pill -->
     <rect x="668" y="60" width="174" height="24" rx="2" fill="#090A0D" fill-opacity="0.88" stroke="#2D333E" stroke-width="1"/>
     <text x="755" y="75.5" text-anchor="middle" font-family="{MONO}" font-size="10" fill="{OFF_WHITE}">{stats['streak']}d streak · locked in</text>
   </g>
